@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+# Dataset contains images of participants: keep it private (share via private link)
+dataset/
+# Saved models are shared via the private link too
+models/*.joblib
