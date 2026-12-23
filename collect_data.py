@@ -32,7 +32,11 @@ def count_png(folder):
 
 def next_filename(folder, participant, session, gesture):
     prefix = f"p{participant:02d}_s{session}_{gesture}_"
-    n = len([f for f in os.listdir(folder) if f.startswith(prefix)]) + 1
+    # Use the highest existing index + 1 (not the file count), so deleting
+    # bad images never makes a new sample overwrite an existing file.
+    indices = [int(f[len(prefix):-4]) for f in os.listdir(folder)
+               if f.startswith(prefix) and f.endswith(".png") and f[len(prefix):-4].isdigit()]
+    n = max(indices, default=0) + 1
     return os.path.join(folder, f"{prefix}{n:04d}.png")
 
 
